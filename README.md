@@ -21,7 +21,7 @@ From GitHub (works today):
 dsh plugin add git+https://github.com/sheecegardezi/dsh-init.git
 ```
 
-Or in the Web/Desktop GUI: **Plugins → Add plugin** → paste the repo URL. From npm once published: `dsh plugin add dsh-init`.
+Or in the Web/Desktop GUI: **Plugins → Add plugin** → paste the repo URL. From npm: `dsh plugin add @sheecegardezi/dsh-init`.
 
 Requires DSH ≥ 0.4.0-rc.2 and a preset that loads skills (standard, chat, ptc). The minimal preset has no skill tools.
 

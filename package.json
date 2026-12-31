@@ -1,5 +1,5 @@
 {
-  "name": "dsh-init",
+  "name": "@sheecegardezi/dsh-init",
   "description": "Adds the /init command: analyzes your repository and generates AGENTS.md, a rich context file (overview, stack, architecture, directory map, commands, conventions) that coding agents read before working.",
   "version": "1.0.0",
   "icon": "./icon.svg",
@@ -11,6 +11,9 @@
     "url": "git+https://github.com/sheecegardezi/dsh-init.git"
   },
   "homepage": "https://github.com/sheecegardezi/dsh-init#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {
