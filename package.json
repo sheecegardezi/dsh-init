@@ -1,11 +1,19 @@
 {
   "name": "@sheecegardezi/dsh-init",
   "description": "Adds the /init command: analyzes your repository and generates AGENTS.md, a rich context file (overview, stack, architecture, directory map, commands, conventions) that coding agents read before working.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "./icon.svg",
   "license": "MIT",
   "author": "sheecegardezi",
-  "keywords": ["dsh", "dsh-plugin", "skill", "agents-md", "init", "context", "onboarding"],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "agents-md",
+    "init",
+    "context",
+    "onboarding"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sheecegardezi/dsh-init.git"

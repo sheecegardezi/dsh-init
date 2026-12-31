@@ -12,6 +12,8 @@ Purpose: give every future agent session a **head start**. The file front-loads 
 Two quality rules keep it useful instead of bloated:
 
 1. **Every claim must be verified from the repo.** Never invent commands, ports, paths, versions, or architecture. If something can't be verified, mark it `<!-- TODO(maintainer): ... -->` or omit it. A wrong map is worse than no map — agents trust this file.
+   - Exception: well-known tool defaults (e.g. "vitest exits non-zero when no test files exist") may be stated as defaults, attributed to the tool, when no repo config overrides them. Don't present them as observed repo facts.
+   - Verified absence is content, not filler: "no data layer exists yet — don't assume one" prevents hallucinated architecture. State absences plainly; they need no TODO unless something declared depends on them.
 2. **Compress, don't transcribe.** Summarize structure and flow in tables and short bullets; link to docs for depth (`See docs/architecture.md`). Don't paste code, full config files, or dependency lists.
 
 ## Workflow
@@ -37,23 +39,24 @@ Read enough to fill every section of the template accurately. Budget your explor
 ### 3. Handle existing files
 
 - **No AGENTS.md** → create it.
-- **AGENTS.md exists** → refresh: keep human-written rules unless they contradict observed reality (flag conflicts to the user rather than silently deleting), update stale facts against current code/manifests/CI, fill missing sections. Show a summary of what changed.
+- **AGENTS.md exists** → refresh: keep human-written rules unless they contradict observed reality (flag conflicts to the user rather than silently deleting), update stale facts against current code/manifests/CI, fill missing sections. Normalize section names to the template's so re-runs don't drift. Preserve existing TODO markers verbatim until their issue is resolved. Show a summary of what changed.
 - **Only CLAUDE.md / AGENT.md / other rule files exist** → propose consolidating into AGENTS.md (the cross-agent standard). With the user's OK: `mv CLAUDE.md AGENTS.md && ln -s AGENTS.md CLAUDE.md` (same for AGENT.md). Without confirmation, create AGENTS.md alongside and mention the duplication.
 
 ### 4. Write the file
 
-Use `references/template.md` as the section skeleton. Guidelines:
+Use `template.md` in this skill's resource directory (beside this file) as the section skeleton. Guidelines:
 
-- **Length scales with the repo**: ~60–150 lines for a typical project, up to ~250 for a large monorepo, less for a tiny one. Completeness of orientation beats brevity, but every line still carries verified information — no filler, no generic advice ("write clean code").
+- **Length scales with the repo**: ~60–150 lines for a typical project, up to ~250 for a large monorepo, less for a tiny one — the floor is soft, never pad. Completeness of orientation beats brevity, but every line still carries verified information (absence-statements and broken-command flags count) — no filler, no generic advice ("write clean code").
 - **Section order**: Project overview → Tech stack → Architecture → Directory map → Commands → Testing → Conventions → Environment & gotchas → PR/commit rules. Drop a section only when the repo genuinely has nothing for it.
 - Tables work well for stack and directory map; short bullets for flow and rules. Commands in backticks/fenced blocks so agents can run them verbatim.
 - Write in the imperative, addressed to the agent ("Run `pnpm lint` before committing"), matching the repo's dominant documentation language.
 - **Broken-but-declared commands**: if a script references missing files/configs (build → absent tsconfig.build.json, lint → no eslint config), list the command flagged as broken with a TODO. Omitting hides a trap; presenting it as working misleads.
 - Prefer one honest `<!-- TODO(maintainer): ... -->` over an invented fact. Don't assert framework defaults you can't verify from the repo itself.
+- TODO markers go in prose or bullets, never inside table cells (HTML comments render badly in pipe tables). An absent-but-optional fact (no `engines` field, no deploy config) needs no TODO.
 
 ### 5. Verify and report
 
-- Re-read the written file and check two layers: (a) every command, path, and version you wrote matches the manifests/CI/filesystem; (b) what the scripts themselves reference — config files, entry paths, tool configs — also exists. Report gaps as TODOs, don't silently drop them.
+- Re-read the written file once and check two layers: (a) every command, path, and version you wrote matches the manifests/CI/filesystem; (b) what the scripts themselves reference — config files, entry paths, tool configs — also exists. Report gaps as TODOs, don't silently drop them. One verification pass: fix what fails, then stop editing and report — don't loop on cosmetic rewording of settled facts.
 - Spot-check architecture claims against the code you read: module names, entry paths, and flow direction must match reality.
 - Report briefly: created/refreshed + file path; section list; each TODO with its reason; for refreshes, a short diff summary. Remind the user to review before committing and to keep the file current as the code evolves (re-run `/init` after big refactors).
 
