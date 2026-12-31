@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Init (AGENTS.md generator)",
+    "description": "Adds the /init command. Type /init in any project session and the agent analyzes the repository, then writes AGENTS.md at the repo root: project overview, tech stack, architecture, directory map, exact build/test/lint commands, conventions, and gotchas — verified against manifests, CI, and source. Re-run /init to refresh after refactors; existing human-written rules are preserved. Works with presets that load skills (standard, chat, ptc); the minimal preset has no skill tools. Turning the plugin off removes /init from the catalog."
+  }
+}

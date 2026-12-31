@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dsh-init-doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B8DEF"/>
+      <stop offset="1" stop-color="#3D6BD8"/>
+    </linearGradient>
+  </defs>
+  <!-- document sheet with folded corner -->
+  <path d="M9 5.5 h12.5 L27 11 v19.5 a1.5 1.5 0 0 1 -1.5 1.5 h-16.5 a1.5 1.5 0 0 1 -1.5 -1.5 v-23.5 a1.5 1.5 0 0 1 1.5 -1.5 z" fill="url(#dsh-init-doc)"/>
+  <path d="M21.5 5.5 L27 11 h-4.5 a1 1 0 0 1 -1 -1 z" fill="#A9C3F5"/>
+  <!-- prompt chevron > -->
+  <path d="M12 16.5 l4 3.5 -4 3.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- underscore cursor -->
+  <path d="M18.5 24 h5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

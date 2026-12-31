@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Init（AGENTS.md 生成器）",
+    "description": "添加 /init 命令。在任意项目会话中输入 /init，agent 会分析仓库并在根目录生成 AGENTS.md：项目概览、技术栈、架构、目录地图、精确的构建/测试/lint 命令、约定与注意事项——全部对照 manifest、CI 与源码核实。重构后重新运行 /init 即可刷新；已有的人工规则会被保留。适用于加载技能的预设（standard、chat、ptc）；minimal 预设没有技能工具。关闭插件后 /init 从目录中移除。"
+  }
+}

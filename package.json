@@ -1,0 +1,40 @@
+{
+  "name": "dsh-init",
+  "description": "Adds the /init command: analyzes your repository and generates AGENTS.md, a rich context file (overview, stack, architecture, directory map, commands, conventions) that coding agents read before working.",
+  "version": "1.0.0",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "sheecegardezi",
+  "keywords": ["dsh", "dsh-plugin", "skill", "agents-md", "init", "context", "onboarding"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sheecegardezi/dsh-init.git"
+  },
+  "homepage": "https://github.com/sheecegardezi/dsh-init#readme",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
